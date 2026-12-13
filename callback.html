@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TikTok Authorization Callback — Yuxivo Studio</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #FBF8F1; color: #1C1917; margin: 0; padding: 48px 20px; }
+    .card { max-width: 620px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 20px; padding: 32px; box-shadow: 0 10px 28px rgba(0,0,0,0.05); }
+    h1 { font-size: 24px; color: #065F46; margin-bottom: 12px; }
+    p { color: #57534E; font-size: 15px; line-height: 1.6; }
+    pre { background: #0F172A; color: #6EE7B7; padding: 14px 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; margin: 16px 0; word-break: break-all; white-space: pre-wrap; }
+    button { background: #059669; color: #FFF; border: 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    button:hover { background: #047857; }
+    .err { color: #B91C1C; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Yuxivo Studio — TikTok OAuth Callback</h1>
+    <p id="status">Reading authorization response...</p>
+    <pre id="codeBox" style="display:none;"></pre>
+    <button id="copyBtn" style="display:none;">Copy Authorization Code</button>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+    const desc = params.get('error_description');
+    const statusEl = document.getElementById('status');
+    const codeBox = document.getElementById('codeBox');
+    const copyBtn = document.getElementById('copyBtn');
+    if (error) {
+      statusEl.innerHTML = '<span class="err">Authorization failed: ' + error + (desc ? ' (' + desc + ')' : '') + '</span>';
+    } else if (code) {
+      statusEl.textContent = 'Authorization succeeded! Copy this code and paste it into Yuxivo CLI to complete TikTok connection:';
+      codeBox.style.display = 'block';
+      codeBox.textContent = code;
+      copyBtn.style.display = 'inline-block';
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(code).then(() => { copyBtn.textContent = 'Copied!'; });
+      });
+    } else {
+      statusEl.textContent = 'This endpoint handles TikTok OAuth 2.0 redirects for Yuxivo Studio.';
+    }
+  </script>
+</body>
+</html>
