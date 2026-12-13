@@ -10,39 +10,59 @@
     h1 { font-size: 24px; color: #065F46; margin-bottom: 12px; }
     p { color: #57534E; font-size: 15px; line-height: 1.6; }
     pre { background: #0F172A; color: #6EE7B7; padding: 14px 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; margin: 16px 0; word-break: break-all; white-space: pre-wrap; }
-    button { background: #059669; color: #FFF; border: 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; }
-    button:hover { background: #047857; }
+    button, a.btn { background: #059669; color: #FFF; border: 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
     .err { color: #B91C1C; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Yuxivo Studio — TikTok OAuth Callback</h1>
-    <p id="status">Reading authorization response...</p>
+    <h1>Yuxivo Studio — Connecting TikTok...</h1>
+    <p id="status">Completing TikTok OAuth 2.0 handshake…</p>
     <pre id="codeBox" style="display:none;"></pre>
-    <button id="copyBtn" style="display:none;">Copy Authorization Code</button>
+    <a id="backBtn" class="btn" href="./" style="display:none;">Back to Yuxivo Studio</a>
   </div>
   <script>
+    const BRIDGE = 'http://127.0.0.1:4322';
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
+    const state = params.get('state') || '';
     const error = params.get('error');
     const desc = params.get('error_description');
     const statusEl = document.getElementById('status');
     const codeBox = document.getElementById('codeBox');
-    const copyBtn = document.getElementById('copyBtn');
-    if (error) {
-      statusEl.innerHTML = '<span class="err">Authorization failed: ' + error + (desc ? ' (' + desc + ')' : '') + '</span>';
-    } else if (code) {
-      statusEl.textContent = 'Authorization succeeded! Copy this code and paste it into Yuxivo CLI to complete TikTok connection:';
-      codeBox.style.display = 'block';
-      codeBox.textContent = code;
-      copyBtn.style.display = 'inline-block';
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(code).then(() => { copyBtn.textContent = 'Copied!'; });
-      });
-    } else {
-      statusEl.textContent = 'This endpoint handles TikTok OAuth 2.0 redirects for Yuxivo Studio.';
+    const backBtn = document.getElementById('backBtn');
+
+    async function completeAuth() {
+      if (error) {
+        statusEl.innerHTML = '<span class="err">Authorization declined or failed: ' + error + (desc ? ' (' + desc + ')' : '') + '</span>';
+        backBtn.style.display = 'inline-block';
+        return;
+      }
+      if (!code) {
+        statusEl.textContent = 'This endpoint handles TikTok OAuth 2.0 redirects for Yuxivo Studio.';
+        backBtn.style.display = 'inline-block';
+        return;
+      }
+
+      try {
+        const res = await fetch(BRIDGE + '/api/exchange', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, state }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Token exchange failed');
+        statusEl.textContent = 'Connected! Redirecting back to Yuxivo Studio…';
+        window.location.href = './?connected=1';
+      } catch (err) {
+        statusEl.innerHTML = '<span class="err">Local bridge not reachable or exchange failed (' + err.message + '). Authorization code:</span>';
+        codeBox.style.display = 'block';
+        codeBox.textContent = code;
+        backBtn.style.display = 'inline-block';
+      }
     }
+
+    completeAuth();
   </script>
 </body>
 </html>

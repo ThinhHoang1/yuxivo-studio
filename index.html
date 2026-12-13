@@ -3,83 +3,303 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yuxivo Studio — Mandarin Chinese Learning Content Platform</title>
+  <title>Yuxivo Studio — Chinese Learning TikTok Creator Studio</title>
   <style>
-    :root { --bg: #FBF8F1; --card: #FFFFFF; --ink: #1C1917; --muted: #57534E; --jade: #059669; --jade-dark: #065F46; --border: #E7E5E4; }
+    :root { --bg: #FBF8F1; --card: #FFFFFF; --ink: #1C1917; --muted: #57534E; --jade: #059669; --jade-dark: #065F46; --border: #E7E5E4; --tt: #FE2C55; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 72px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 16px; }
-    .brand { font-size: 22px; font-weight: 800; color: var(--jade-dark); text-decoration: none; letter-spacing: -0.3px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
+    .brand { font-size: 22px; font-weight: 800; color: var(--jade-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+    .dot { width: 12px; height: 12px; border-radius: 999px; background: var(--jade); display: inline-block; }
     nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-weight: 600; font-size: 15px; }
     nav a:hover { color: var(--jade); }
-    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 36px; box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05); margin-bottom: 24px; }
-    .pill { display: inline-block; background: #ECFDF5; color: var(--jade-dark); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
-    h1 { font-size: 34px; line-height: 1.2; margin-bottom: 14px; }
-    h2 { font-size: 21px; margin: 24px 0 10px; color: var(--jade-dark); }
-    p, li { color: var(--muted); font-size: 16px; }
-    ul { padding-left: 20px; margin-top: 8px; }
-    li { margin-bottom: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
-    .tile { background: #FAF7F0; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .tile strong { display: block; color: var(--ink); margin-bottom: 6px; }
-    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05); margin-bottom: 22px; }
+    .pill { display: inline-block; background: #ECFDF5; color: var(--jade-dark); font-weight: 700; font-size: 12.5px; padding: 5px 13px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: 30px; line-height: 1.2; margin-bottom: 10px; }
+    h2 { font-size: 19px; color: var(--jade-dark); margin-bottom: 14px; }
+    p { color: var(--muted); font-size: 15px; }
+    .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .studio-grid { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 760px) { .studio-grid { grid-template-columns: 1fr; } }
+    .preview-box { background: #0F172A; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 14px; text-align: center; padding: 12px; }
+    .preview-box video { width: 100%; height: 100%; object-fit: contain; display: none; }
+    .account-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 20px; background: #FAF7F0; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; }
+    .profile { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 44px; height: 44px; border-radius: 999px; background: #E7E5E4; object-fit: cover; }
+    .btn { border: 0; border-radius: 12px; padding: 11px 18px; font-weight: 700; font-size: 14.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.15s; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-tiktok { background: #111827; color: #FFFFFF; }
+    .btn-tiktok:hover:not(:disabled) { background: #000000; }
+    .btn-primary { background: var(--tt); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+    .btn-secondary { background: var(--jade); color: #FFFFFF; }
+    .btn-secondary:hover:not(:disabled) { background: var(--jade-dark); }
+    label.field { display: block; margin-bottom: 14px; }
+    label.field span { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    select, textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14.5px; background: #FFF; color: var(--ink); }
+    textarea { min-height: 92px; resize: vertical; }
+    .checks { display: flex; gap: 18px; flex-wrap: wrap; margin: 12px 0 16px; }
+    .checks label { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+    .consent { font-size: 12.5px; color: var(--muted); background: #FAF7F0; border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
+    .status-log { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-size: 14px; display: none; }
+    .status-ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .status-err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .status-info { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF; }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     footer a { color: var(--jade-dark); text-decoration: none; margin-right: 16px; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="./">Yuxivo Studio</a>
+      <a class="brand" href="./"><span class="dot"></span> Yuxivo Studio</a>
       <nav>
-        <a href="./">Home</a>
+        <a href="./">Creator Studio</a>
         <a href="./terms.html">Terms of Service</a>
         <a href="./privacy.html">Privacy Policy</a>
       </nav>
     </header>
 
-    <main class="hero">
+    <section class="card">
       <span class="pill">Mandarin Chinese Education • HSK 1–6</span>
-      <h1>Create &amp; Publish Chinese Learning Short Videos</h1>
+      <h1>Yuxivo TikTok Creator Studio</h1>
       <p>
-        Yuxivo Studio is an educational content creation and publishing tool built for the
-        <strong>Học Tiếng Trung cùng Yuxivo</strong> language-learning community. Creators produce original
-        9:16 Mandarin Chinese listening exercises, vocabulary explainers, and short bilingual stories,
-        and publish them securely to their connected TikTok account using TikTok's official APIs.
+        Create, review, and publish original 9:16 Mandarin Chinese listening and vocabulary lessons directly to your
+        TikTok account using <strong>TikTok Login Kit</strong> and <strong>Content Posting API</strong>.
       </p>
+    </section>
 
-      <div class="grid">
-        <div class="tile">
-          <strong>30-Second HSK Listening</strong>
-          Clear Mandarin pronunciation with synchronized Hanzi, Pinyin, and Vietnamese subtitles.
+    <section class="card">
+      <h2>1. Connected TikTok Account (Login Kit)</h2>
+      <div class="account-bar">
+        <div class="profile">
+          <img id="avatarImg" class="avatar" alt="TikTok Avatar" style="display:none;" />
+          <div>
+            <div id="accountName" style="font-weight:800;font-size:16px;">Not connected</div>
+            <div id="accountMeta" style="font-size:13px;color:#57534E;">Connect your TikTok account via OAuth 2.0</div>
+          </div>
         </div>
-        <div class="tile">
-          <strong>Vocabulary &amp; Story Podcasts</strong>
-          Bite-sized daily phrases and short stories designed for natural listening reflexes.
-        </div>
-        <div class="tile">
-          <strong>Creator-Approved Publishing</strong>
-          Connect via TikTok OAuth 2.0, preview every video, configure privacy settings, and post or save to Drafts.
-        </div>
+        <button id="loginBtn" class="btn btn-tiktok">Continue with TikTok</button>
       </div>
 
-      <h2>How TikTok Integration Works</h2>
-      <ul>
-        <li><strong>TikTok Login Kit:</strong> Authenticates the creator via OAuth 2.0 and displays their basic TikTok profile info to verify the target account.</li>
-        <li><strong>TikTok Content Posting API:</strong> Uploads rendered 9:16 educational videos either as drafts to TikTok Inbox (<code>video.upload</code>) or directly to the creator's TikTok profile (<code>video.publish</code>) after explicit creator confirmation.</li>
-      </ul>
+      <h2>2. Review &amp; Publish Lesson Video (Content Posting API)</h2>
+      <div class="studio-grid">
+        <div class="preview-box">
+          <span id="previewPlaceholder">Select a Yuxivo Chinese lesson video to preview</span>
+          <video id="videoPreview" controls playsinline></video>
+        </div>
 
-      <h2>Contact</h2>
-      <p>For support or legal inquiries, contact: <a href="mailto:hthinhaien@gmail.com" style="color:#059669;font-weight:600;">hthinhaien@gmail.com</a></p>
-    </main>
+        <div>
+          <label class="field">
+            <span>Select Rendered Lesson Video (9:16 MP4)</span>
+            <select id="videoSelect"><option value="">Loading videos from Yuxivo Studio...</option></select>
+          </label>
+
+          <label class="field">
+            <span>Video Caption &amp; Hashtags</span>
+            <textarea id="captionInput">Luyện nghe tiếng Trung HSK 30 giây cùng Yuxivo! Nghe lại 2 lần cho quen tai phản xạ bản xứ nha! #hoctiengtrung #tiengtrung #HSK #Yuxivo</textarea>
+          </label>
+
+          <label class="field">
+            <span>Who can view this video (Privacy Status)</span>
+            <select id="privacySelect">
+              <option value="">-- Please choose privacy status --</option>
+              <option value="SELF_ONLY">Only me (Private / Sandbox)</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual followers)</option>
+              <option value="FOLLOWER_OF_CREATOR">Followers</option>
+              <option value="PUBLIC_TO_EVERYONE">Everyone (Public)</option>
+            </select>
+          </label>
+
+          <div class="checks">
+            <label><input type="checkbox" id="allowComment" checked /> Allow comments</label>
+            <label><input type="checkbox" id="allowDuet" checked /> Allow Duet</label>
+            <label><input type="checkbox" id="allowStitch" checked /> Allow Stitch</label>
+          </div>
+
+          <div class="consent">
+            By publishing, you confirm you have the rights to this video and agree to TikTok's
+            <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener" style="color:#065F46;font-weight:600;">Music Usage Confirmation</a>.
+            Videos may take a few moments to process on TikTok.
+          </div>
+
+          <div class="row">
+            <button id="draftBtn" class="btn btn-secondary" disabled>Upload to TikTok Drafts (video.upload)</button>
+            <button id="publishBtn" class="btn btn-primary" disabled>Publish Directly to TikTok (video.publish)</button>
+          </div>
+
+          <div id="statusBox" class="status-log"></div>
+        </div>
+      </div>
+    </section>
 
     <footer>
-      <div>&copy; 2026 Yuxivo Studio. All rights reserved.</div>
+      <div>&copy; 2026 Yuxivo Studio • Contact: <a href="mailto:hthinhaien@gmail.com">hthinhaien@gmail.com</a></div>
       <div>
         <a href="./terms.html">Terms of Service</a>
         <a href="./privacy.html">Privacy Policy</a>
       </div>
     </footer>
   </div>
+
+  <script>
+    const BRIDGE = 'http://127.0.0.1:4322';
+    const els = {
+      avatarImg: document.getElementById('avatarImg'),
+      accountName: document.getElementById('accountName'),
+      accountMeta: document.getElementById('accountMeta'),
+      loginBtn: document.getElementById('loginBtn'),
+      videoSelect: document.getElementById('videoSelect'),
+      videoPreview: document.getElementById('videoPreview'),
+      previewPlaceholder: document.getElementById('previewPlaceholder'),
+      captionInput: document.getElementById('captionInput'),
+      privacySelect: document.getElementById('privacySelect'),
+      allowComment: document.getElementById('allowComment'),
+      allowDuet: document.getElementById('allowDuet'),
+      allowStitch: document.getElementById('allowStitch'),
+      draftBtn: document.getElementById('draftBtn'),
+      publishBtn: document.getElementById('publishBtn'),
+      statusBox: document.getElementById('statusBox'),
+    };
+
+    let stateConnected = false;
+
+    function showStatus(kind, html) {
+      els.statusBox.className = 'status-log status-' + kind;
+      els.statusBox.innerHTML = html;
+      els.statusBox.style.display = 'block';
+    }
+
+    function refreshButtons() {
+      const hasVideo = Boolean(els.videoSelect.value);
+      els.draftBtn.disabled = !(stateConnected && hasVideo);
+      els.publishBtn.disabled = !(stateConnected && hasVideo && els.privacySelect.value);
+    }
+
+    async function loadStudioStatus() {
+      try {
+        const res = await fetch(BRIDGE + '/api/status');
+        const data = await res.json();
+
+        if (data.connected && data.profile) {
+          stateConnected = true;
+          const display = data.creatorInfo?.creatorNickname || data.profile.displayName || 'TikTok Creator';
+          const username = data.creatorInfo?.creatorUsername ? ' (@' + data.creatorInfo.creatorUsername + ')' : '';
+          els.accountName.textContent = display + username;
+          els.accountMeta.textContent = 'Connected via TikTok OAuth 2.0 • open_id: ' + (data.profile.openId || '').slice(0, 12) + '…';
+          const avatar = data.creatorInfo?.creatorAvatarUrl || data.profile.avatarUrl;
+          if (avatar) {
+            els.avatarImg.src = avatar;
+            els.avatarImg.style.display = 'block';
+          }
+          els.loginBtn.textContent = 'Reconnect TikTok';
+
+          if (data.creatorInfo) {
+            const opts = data.creatorInfo.privacyLevelOptions || ['SELF_ONLY'];
+            const labels = {
+              SELF_ONLY: 'Only me (Private / Sandbox)',
+              MUTUAL_FOLLOW_FRIENDS: 'Friends (Mutual followers)',
+              FOLLOWER_OF_CREATOR: 'Followers',
+              PUBLIC_TO_EVERYONE: 'Everyone (Public)',
+            };
+            els.privacySelect.innerHTML =
+              '<option value="">-- Please choose privacy status --</option>' +
+              opts.map((o) => '<option value="' + o + '">' + (labels[o] || o) + '</option>').join('');
+            if (data.creatorInfo.commentDisabled) { els.allowComment.checked = false; els.allowComment.disabled = true; }
+            if (data.creatorInfo.duetDisabled) { els.allowDuet.checked = false; els.allowDuet.disabled = true; }
+            if (data.creatorInfo.stitchDisabled) { els.allowStitch.checked = false; els.allowStitch.disabled = true; }
+          }
+        } else {
+          stateConnected = false;
+          els.accountName.textContent = 'Not connected';
+          els.accountMeta.textContent = data.hasAppCredentials
+            ? 'Click "Continue with TikTok" to connect your TikTok creator account'
+            : 'Add TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET to .env, then restart tiktok-studio';
+        }
+
+        const vids = data.videos || [];
+        if (vids.length > 0) {
+          els.videoSelect.innerHTML = vids
+            .map((v) => '<option value="' + v.name + '">' + v.name + ' (' + v.sizeMb + ' MB)</option>')
+            .join('');
+          updateVideoPreview();
+        } else {
+          els.videoSelect.innerHTML = '<option value="">No MP4 files found in data/output</option>';
+        }
+        refreshButtons();
+      } catch {
+        els.videoSelect.innerHTML = '<option value="">Start local Yuxivo bridge (`tiktok-studio`) to load videos</option>';
+        els.accountMeta.textContent = 'Run local Yuxivo Studio bridge (127.0.0.1:4322) to enable live TikTok OAuth & uploads';
+      }
+    }
+
+    function updateVideoPreview() {
+      const name = els.videoSelect.value;
+      if (!name) {
+        els.videoPreview.style.display = 'none';
+        els.previewPlaceholder.style.display = 'block';
+        return;
+      }
+      els.videoPreview.src = BRIDGE + '/api/video?name=' + encodeURIComponent(name);
+      els.videoPreview.style.display = 'block';
+      els.previewPlaceholder.style.display = 'none';
+      refreshButtons();
+    }
+
+    els.videoSelect.addEventListener('change', updateVideoPreview);
+    els.privacySelect.addEventListener('change', refreshButtons);
+
+    els.loginBtn.addEventListener('click', async () => {
+      try {
+        const res = await fetch(BRIDGE + '/api/auth-url');
+        const data = await res.json();
+        if (!data.ok || !data.authUrl) throw new Error(data.error || 'Could not create TikTok auth URL');
+        window.location.href = data.authUrl;
+      } catch (err) {
+        showStatus('err', 'Could not start TikTok Login: ' + err.message);
+      }
+    });
+
+    async function doUpload(mode) {
+      els.draftBtn.disabled = true;
+      els.publishBtn.disabled = true;
+      showStatus('info', 'Uploading video chunks to TikTok (' + mode + ') & polling publish status… Please wait 10–25 seconds.');
+      try {
+        const res = await fetch(BRIDGE + '/api/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            videoName: els.videoSelect.value,
+            caption: els.captionInput.value,
+            mode,
+            privacyLevel: els.privacySelect.value || 'SELF_ONLY',
+            disableComment: !els.allowComment.checked,
+            disableDuet: !els.allowDuet.checked,
+            disableStitch: !els.allowStitch.checked,
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Upload failed');
+        showStatus(
+          'ok',
+          '<strong>Success!</strong> Mode: <code>' + data.result.mode + '</code> • Status: <strong>' +
+            data.result.status + '</strong><br/>Publish ID: <code>' + data.result.publishId + '</code>',
+        );
+      } catch (err) {
+        showStatus('err', 'Upload error: ' + err.message);
+      } finally {
+        refreshButtons();
+      }
+    }
+
+    els.draftBtn.addEventListener('click', () => doUpload('draft'));
+    els.publishBtn.addEventListener('click', () => doUpload('direct'));
+
+    if (new URLSearchParams(window.location.search).get('connected') === '1') {
+      showStatus('ok', '<strong>TikTok account connected!</strong> Profile info loaded via Login Kit.');
+    }
+    loadStudioStatus();
+  </script>
 </body>
 </html>
