@@ -4,14 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Yuxivo Studio — Chinese Learning TikTok Creator Studio</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=2" />
+  <link rel="shortcut icon" href="./favicon.ico?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <meta property="og:image" content="https://thinhhoang1.github.io/yuxivo-studio/app-icon.png" />
   <style>
     :root { --bg: #FBF8F1; --card: #FFFFFF; --ink: #1C1917; --muted: #57534E; --jade: #059669; --jade-dark: #065F46; --border: #E7E5E4; --tt: #FE2C55; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
-    .brand { font-size: 22px; font-weight: 800; color: var(--jade-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-    .dot { width: 12px; height: 12px; border-radius: 999px; background: var(--jade); display: inline-block; }
+    .brand { font-size: 22px; font-weight: 800; color: var(--jade-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+    .brand-icon { width: 44px; height: 44px; border-radius: 11px; display: block; flex-shrink: 0; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.18); }
+    .hero-brand { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+    .hero-icon { width: 64px; height: 64px; border-radius: 16px; display: block; flex-shrink: 0; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22); }
     nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-weight: 600; font-size: 15px; }
     nav a:hover { color: var(--jade); }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05); margin-bottom: 22px; }
@@ -53,7 +60,7 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="./"><span class="dot"></span> Yuxivo Studio</a>
+      <a class="brand" href="./"><img class="brand-icon" src="./app-icon.png?v=2" alt="Yuxivo App Icon" width="44" height="44" /> Yuxivo Studio</a>
       <nav>
         <a href="./">Creator Studio</a>
         <a href="./terms.html">Terms of Service</a>
@@ -62,8 +69,13 @@
     </header>
 
     <section class="card">
-      <span class="pill">Mandarin Chinese Education • HSK 1–6</span>
-      <h1>Yuxivo TikTok Creator Studio</h1>
+      <div class="hero-brand">
+        <img class="hero-icon" src="./app-icon.png?v=2" alt="Yuxivo App Icon" width="64" height="64" />
+        <div>
+          <span class="pill" style="margin-bottom:6px;">Mandarin Chinese Education • HSK 1–6</span>
+          <h1 style="margin-bottom:0;">Yuxivo TikTok Creator Studio</h1>
+        </div>
+      </div>
       <p>
         Create, review, and publish original 9:16 Mandarin Chinese listening and vocabulary lessons directly to your
         TikTok account using <strong>TikTok Login Kit</strong> and <strong>Content Posting API</strong>.
